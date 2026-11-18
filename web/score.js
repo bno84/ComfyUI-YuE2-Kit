@@ -95,7 +95,13 @@ export class ScorePanel {
     this.refresh();
   }
   // Preview messages are replaced on every refresh; a note about the last loaded file stays.
-  message(text) { this.preview = text; this.status.textContent = [this.noteText, text].filter(Boolean).join("\n"); }
+  // Without a preview the strip is empty, so the reason and any note go there; the line below it can be clipped.
+  statusText() { return [this.noteText, this.preview].filter(Boolean).join("\n"); }
+  message(text) {
+    const inStrip = !this.data;
+    this.preview = text; this.status.textContent = inStrip ? "" : this.statusText();
+    if (inStrip) this.render();
+  }
   note(text) { this.noteText = text; this.message(this.preview); }
   refresh() {
     if (this.destroyed || this.dragging) return;
@@ -159,7 +165,12 @@ export class ScorePanel {
       const seconds=span.stage==="opening" ? bars*(data.source?.bar_seconds ?? 0)*(data.source?.bpm ?? 120)/(data.timing?.bpm ?? 120) : null;
       return [{bar:span.start,bars,label,unknown:span.end==null,fade:span.stage==="opening" || span.end==null,generated:["fresh","opening","continuation"].includes(span.stage),color:["fresh","continuation"].includes(span.stage) ? "#80858c" : undefined,seconds:seconds || null}];
     });
-    fillStrip(track,segments,total,{grid:false}); body.append(track,barAxis(total)); this.track.append(header,body);
+    if (!data && this.statusText()) {
+      const reason = element("div", this.statusText()); reason.className = "yue2-score-reason";
+      reason.style.cssText = "font:11px/16px sans-serif;white-space:pre-wrap;overflow:auto;max-height:48px;opacity:.85";
+      body.append(reason);
+    } else { fillStrip(track,segments,total,{grid:false}); body.append(track,barAxis(total)); }
+    this.track.append(header,body);
     this.renderRange({...v,...(data?.anchor ? {anchor_start:data.anchor.start+1,anchor_end:data.anchor.end} : {})}, data?.source);
   }
   renderRange(v, source) {
