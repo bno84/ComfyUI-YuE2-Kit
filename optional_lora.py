@@ -11,7 +11,7 @@ def load_optional_lora(model, name, strength):
     # Return before resolving a path or constructing a loader. No file is needed.
     if name == "(none)" or strength == 0:
         return model
-    found = resolve(name, folder_paths.get_filename_list("loras"))
+    found = resolve(name, folder_paths.get_filename_list("loras"), host_files=True)
     if found is None:
         raise ValueError(f"LoRA {name} was not found in models/loras or its subfolders.")
     if found.endswith(".safetensors"):

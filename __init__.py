@@ -63,17 +63,17 @@ def model_file_node(folder, node_id, display_name, loader, required):
 
         @classmethod
         def validate_inputs(cls, name):
-            if not required or resolve(name, folder_paths.get_filename_list(folder)):
+            if not required or resolve(name, folder_paths.get_filename_list(folder), host_files=True):
                 return True
             return missing_message(folder, name, TEMPLATE_MODELS)
 
         @classmethod
         def fingerprint_inputs(cls, name):
-            return resolve(name, folder_paths.get_filename_list(folder))
+            return resolve(name, folder_paths.get_filename_list(folder), host_files=True)
 
         @classmethod
         def execute(cls, name):
-            found = resolve(name, folder_paths.get_filename_list(folder))
+            found = resolve(name, folder_paths.get_filename_list(folder), host_files=True)
             if found is None:
                 raise ValueError(missing_message(folder, name, TEMPLATE_MODELS))
             return io.NodeOutput(found)
@@ -113,7 +113,7 @@ class OptionalModelLora(io.ComfyNode):
     def validate_inputs(cls, lora_name, strength_model):
         if lora_name == "(none)" or strength_model == 0:
             return True
-        if resolve(lora_name, folder_paths.get_filename_list("loras")):
+        if resolve(lora_name, folder_paths.get_filename_list("loras"), host_files=True):
             return True
         return missing_message("loras", lora_name, TEMPLATE_MODELS)
 

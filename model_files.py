@@ -8,9 +8,13 @@ That template is the only place these details are written.
 Kept free of ComfyUI imports so it can be tested on its own.
 """
 
+import os
 from pathlib import Path, PurePosixPath
 
 DETAILS = "bno84.model"
+# Comfy on Civitai only: the RAM disk its workers download a run's model files
+# to. A local ComfyUI never places files here; its loaders use models/ as usual.
+HOST_MODELS = "/mnt/resources/RamDisk"
 
 
 def filename(name):
@@ -18,27 +22,35 @@ def filename(name):
     return PurePosixPath(name.replace("\\", "/")).name
 
 
-def host_file(name):
+def host_file(name, root=None):
     """A model file a host placed for this run, given by absolute path, or None.
 
     Comfy on Civitai downloads the file a node's ``models`` link names and
     replaces the node's value with its path, e.g.
     ``/mnt/resources/RamDisk/urn:air:other:checkpoint:huggingface:…``.
-    Only existing files named by an AIR (``urn:air:``) count, so a prompt
-    cannot point a loader at any other file on disk.
+    Only existing files named by an AIR (``urn:air:``) inside the host's
+    staging folder count, so a prompt cannot point a loader at any other file
+    on disk. '..' is normalised away first, so it cannot lead out of root.
+    Symlinks are not followed: only the host can place them there.
     """
+    root = HOST_MODELS if root is None else root
     path = Path(name)
-    return name if path.is_absolute() and path.name.startswith("urn:air:") and path.is_file() else None
+    if not root or not path.is_absolute() or not path.name.startswith("urn:air:"):
+        return None
+    staging = Path(os.path.normpath(root))
+    return name if staging in Path(os.path.normpath(path)).parents and path.is_file() else None
 
 
-def resolve(name, available):
+def resolve(name, available, host_files=False):
     """Return the installed entry for name, or None.
 
-    A host-placed file (see ``host_file``) is used as given. Otherwise an exact match wins. Otherwise the first entry with the same file name in
+    With host_files, a host-placed file (see ``host_file``) is used as given.
+    Only a run's own lookups enable it, so no server route can probe for files.
+    Otherwise an exact match wins. Otherwise the first entry with the same file name in
     another subfolder is used, so a template's default file is found wherever
     it was saved, e.g. ``loras/x.safetensors`` for ``x.safetensors``.
     """
-    if host_file(name) or name in available:
+    if (host_files and host_file(name)) or name in available:
         return name
     wanted = filename(name)
     return next((entry for entry in available if filename(entry) == wanted), None)
