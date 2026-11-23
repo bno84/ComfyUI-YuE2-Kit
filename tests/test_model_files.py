@@ -4,6 +4,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
@@ -55,24 +56,52 @@ class HostFileTests(unittest.TestCase):
 
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
-        root = Path(self.folder.name)
-        self.air = root / "urn:air:other:checkpoint:huggingface:Comfy-Org%2FYuE2@main%2Fcheckpoints%2Fyue2_3b_bf16.safetensors"
+        base = Path(self.folder.name)
+        self.root = base / "RamDisk"
+        self.root.mkdir()
+        name = "urn:air:other:checkpoint:huggingface:Comfy-Org%2FYuE2@main%2Fcheckpoints%2Fyue2_3b_bf16.safetensors"
+        self.air = self.root / name
         self.air.write_bytes(b"")
-        self.plain = root / CKPT
+        self.plain = self.root / CKPT
         self.plain.write_bytes(b"")
+        self.outside = base / name
+        self.outside.write_bytes(b"")
+        staging = mock.patch.object(model_files, "HOST_MODELS", str(self.root))
+        staging.start()
+        self.addCleanup(staging.stop)
 
     def tearDown(self):
         self.folder.cleanup()
 
-    def test_an_existing_air_file_is_used_as_given(self):
-        self.assertEqual(model_files.resolve(str(self.air), []), str(self.air))
+    def resolve(self, name, available=()):
+        return model_files.resolve(name, list(available), host_files=True)
+
+    def test_an_existing_air_file_in_the_staging_folder_is_used_as_given(self):
+        self.assertEqual(self.resolve(str(self.air)), str(self.air))
+
+    def test_host_files_are_off_unless_asked_for(self):
+        # The resolve route uses the default, so it cannot be used to probe for files.
+        self.assertIsNone(model_files.resolve(str(self.air), []))
+
+    def test_air_files_outside_the_staging_folder_are_refused(self):
+        self.assertIsNone(self.resolve(str(self.outside)))
+        self.assertIsNone(self.resolve(str(self.root / ".." / self.outside.name)))
+
+    def test_a_host_may_link_its_staged_files_elsewhere(self):
+        # Only the host can place a link in its staging folder, e.g. into a download cache.
+        link = self.root / ("urn:air:link" + self.air.name.removeprefix("urn:air"))
+        link.symlink_to(self.outside)
+        self.assertEqual(self.resolve(str(link)), str(link))
+
+    def test_no_staging_folder_means_no_host_files(self):
+        self.assertIsNone(model_files.host_file(str(self.air), root=""))
 
     def test_other_paths_are_still_looked_up_by_name(self):
         # Any other absolute file is refused, even one with a model's name.
-        self.assertIsNone(model_files.resolve(str(self.plain), []))
-        self.assertEqual(model_files.resolve(str(self.plain), [CKPT_SUB]), CKPT_SUB)
-        self.assertIsNone(model_files.resolve(str(self.air) + ".missing", []))
-        self.assertIsNone(model_files.resolve(self.air.name, []))
+        self.assertIsNone(self.resolve(str(self.plain)))
+        self.assertEqual(self.resolve(str(self.plain), [CKPT_SUB]), CKPT_SUB)
+        self.assertIsNone(self.resolve(str(self.air) + ".missing"))
+        self.assertIsNone(self.resolve(self.air.name))
 
 
 class WorkflowTests(unittest.TestCase):
