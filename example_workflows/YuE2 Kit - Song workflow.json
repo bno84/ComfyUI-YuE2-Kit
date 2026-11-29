@@ -1231,8 +1231,8 @@
         1457.6949084609976
       ],
       "size": [
-        373.49174279126964,
-        228.68662491483326
+        368.0221797110462,
+        357.8638027709916
       ],
       "flags": {},
       "order": 8,
@@ -1242,10 +1242,10 @@
       "title": "Visualizer video \u00b7 usage",
       "properties": {},
       "widgets_values": [
-        "Creates a video from a still image with a bar, dots or spline spectrum.\n<br>Turn **enabled** on to export a video with your generated song.\n\nIt uses the kit artwork by default. For your own still, select **Visualizer still**, press Ctrl+B to un-bypass it, and choose an image.\n<br>_The video resolution will match the image._\n\nAdjust the visualizer options with a mock preview of your settings below.\n\n\n## Reducing file size\n\nIf you're looking for smaller files:\n1. Use the opus codec (try webm/vp9/opus 128kbps).\n2. Lower the resolution by picking a smaller input image.\n3. Spline with glow can require more bitrate.\nCompare with bars/dots.\n4. Use 30 fps instead of 60 fps.\n\n## Comfy on Civitai\n\n\ud83d\udc48 this is fairly expensive on buzz.\nBecause it runs on CPU encoding, but you're paying prices for a GPU host with a weak CPU.\n\nConsider doing this on your own machine to save cost, like with the **Embedded song demo** template."
+        "Creates a video from a still image with a bar, dots or spline spectrum.\n<br>Turn **enabled** on to export a video with your generated song.\n\nIt uses the kit artwork by default. For your own still, select **Visualizer still**, press Ctrl+B to un-bypass it, and choose an image.\n<br>_The video resolution will match the image._\n\nAdjust the visualizer options with a mock preview of your settings below.\n\n\n## Reducing file size\n\nIf you're looking for smaller files:\n1. Lower the resolution by picking a smaller input image.\n2. Try higher CRF and lower audio bitrate.\n3. Try the opus codec (like webm/vp9/opus 128kbps).\n4. Spline with glow can require more bitrate.\nCompare with bars/dots.\n5. Use 30 fps instead of 60 fps.\n\n## Comfy on Civitai\n\n\ud83d\udc48 Currently NVENC doesn't work, so the encoding is a little slow on the CPU they use, costing more buzz than necessary.\n\nFor maximum buzz saving, consider doing this on your own machine, like with the **Embedded song demo** template."
       ],
       "widgets_values_named": {
-        "text": "Creates a video from a still image with a bar, dots or spline spectrum.\n<br>Turn **enabled** on to export a video with your generated song.\n\nIt uses the kit artwork by default. For your own still, select **Visualizer still**, press Ctrl+B to un-bypass it, and choose an image.\n<br>_The video resolution will match the image._\n\nAdjust the visualizer options with a mock preview of your settings below.\n\n\n## Reducing file size\n\nIf you're looking for smaller files:\n1. Use the opus codec (try webm/vp9/opus 128kbps).\n2. Lower the resolution by picking a smaller input image.\n3. Spline with glow can require more bitrate.\nCompare with bars/dots.\n4. Use 30 fps instead of 60 fps.\n\n## Comfy on Civitai\n\n\ud83d\udc48 this is fairly expensive on buzz.\nBecause it runs on CPU encoding, but you're paying prices for a GPU host with a weak CPU.\n\nConsider doing this on your own machine to save cost, like with the **Embedded song demo** template."
+        "text": "Creates a video from a still image with a bar, dots or spline spectrum.\n<br>Turn **enabled** on to export a video with your generated song.\n\nIt uses the kit artwork by default. For your own still, select **Visualizer still**, press Ctrl+B to un-bypass it, and choose an image.\n<br>_The video resolution will match the image._\n\nAdjust the visualizer options with a mock preview of your settings below.\n\n\n## Reducing file size\n\nIf you're looking for smaller files:\n1. Lower the resolution by picking a smaller input image.\n2. Try higher CRF and lower audio bitrate.\n3. Try the opus codec (like webm/vp9/opus 128kbps).\n4. Spline with glow can require more bitrate.\nCompare with bars/dots.\n5. Use 30 fps instead of 60 fps.\n\n## Comfy on Civitai\n\n\ud83d\udc48 Currently NVENC doesn't work, so the encoding is a little slow on the CPU they use, costing more buzz than necessary.\n\nFor maximum buzz saving, consider doing this on your own machine, like with the **Embedded song demo** template."
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
