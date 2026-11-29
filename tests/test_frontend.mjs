@@ -728,3 +728,34 @@ test("a job ComfyUI listed and then lost still fails", async () => {
   api.fetchApi = async (path) => new Response(JSON.stringify(path.startsWith("/history") ? {} : { queue_running: [], queue_pending: [] }));
   await assert.rejects(job.promise, /no longer in the queue/);
 });
+
+test("on Comfy on Civitai only, a file node's linked file joins its dropdown", async () => {
+  const linked = "yue2_3b_bf16.safetensors";
+  const fileNode = async (response) => {
+    let extension;
+    load(["hosted_models.js"], "listLinkedFiles", { registerExtension(e) { extension = e; } },
+      { fetchApi: async () => response() });
+    await extension.init();
+    const nodeType = function () {};
+    extension.beforeRegisterNodeDef(nodeType, { name: "bno84.CheckpointFile" });
+    const shared = ["other.safetensors"];
+    const node = Object.assign(new nodeType(), {
+      properties: { models: [{ name: linked, url: "https://huggingface.co/x/y/resolve/main/" + linked, directory: "checkpoints" }] },
+      widgets: [{ type: "combo", name: "name", value: linked, options: { values: shared } }],
+    });
+    node.onConfigure({});
+    return { values: node.widgets[0].options.values, shared };
+  };
+  const civitai = await fileNode(() => new Response(JSON.stringify({ error: { type: "backend_route_unavailable" } }), { status: 501 }));
+  assert.deepEqual(civitai.values, ["other.safetensors", linked]);
+  assert.deepEqual(civitai.shared, ["other.safetensors"], "other nodes of the type keep their list");
+  const local = await fileNode(() => new Response("[]", { headers: { "content-type": "application/json" } }));
+  assert.deepEqual(local.values, ["other.safetensors"], "locally ComfyUI keeps its standard warning");
+  const offline = await fileNode(() => { throw new Error("offline"); });
+  assert.deepEqual(offline.values, ["other.safetensors"]);
+
+  const { listLinkedFiles } = load(["hosted_models.js"], "listLinkedFiles");
+  const unselected = { properties: { models: [{ name: linked }] }, widgets: [{ type: "combo", value: "other.safetensors", options: { values: ["other.safetensors"] } }] };
+  listLinkedFiles(unselected);
+  assert.deepEqual(unselected.widgets[0].options.values, ["other.safetensors"], "only the selected file is checked and fetched");
+});
