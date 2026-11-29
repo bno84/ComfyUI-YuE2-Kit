@@ -1,8 +1,8 @@
 {
   "id": "045ac2db-2e9e-4ee8-941e-89b655ea145b",
   "revision": 0,
-  "last_node_id": 7,
-  "last_link_id": 8,
+  "last_node_id": 8,
+  "last_link_id": 9,
   "nodes": [
     {
       "id": 1,
@@ -218,6 +218,13 @@
           "name": "video",
           "type": "VIDEO",
           "links": null
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            9
+          ]
         }
       ],
       "title": "Visualizer video",
@@ -249,7 +256,7 @@
           "crf"
         ],
         "cnr_id": "comfyui-audiovisualizer",
-        "ver": "0.9.0"
+        "ver": "0.9.2"
       },
       "widgets_values": [
         true,
@@ -398,6 +405,42 @@
       },
       "widgets_values": [],
       "widgets_values_named": {}
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        1180.194824838222,
+        1533.4333342037626
+      ],
+      "size": [
+        771.7613451046602,
+        387.4640478289009
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny",
+        "cnr_id": "comfy-core",
+        "ver": "0.38.0"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
     }
   ],
   "links": [
@@ -462,6 +505,14 @@
       1,
       1,
       6,
+      0,
+      "STRING"
+    ],
+    [
+      9,
+      3,
+      1,
+      8,
       0,
       "STRING"
     ]

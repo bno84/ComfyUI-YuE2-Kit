@@ -73,7 +73,8 @@ soundfont.
 
 **Visualizer video:** enable it to use the supplied artwork. For your own still,
 un-bypass **Visualizer still** (Ctrl+B) and choose an image. The image sets the
-video resolution. Needs Audio Visualizer 0.8.0 or newer.
+video resolution. Needs Audio Visualizer 0.8.0 or newer. The embedded song
+demo also previews the visualizer's render report, which needs 0.9.2.
 
 **Hosts without the kit's server routes:** some hosts run workflows and serve
 the kit's web files, but not the routes it registers on the server; Comfy on
