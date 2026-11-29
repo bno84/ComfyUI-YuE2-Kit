@@ -64,8 +64,8 @@
       "glow": 0,
       "trail": 0,
       "vignette": 0.0,
-      "fade_in": 1.5,
-      "fade_out": 2.5,
+      "fade_in": 0.5,
+      "fade_out": 1.0,
       "fps": 60,
       "start": 0,
       "duration": 0,
@@ -97,11 +97,12 @@
         0
       ],
       "container": "mp4",
-      "bar_count": 64,
+      "bar_count": 71,
       "line_thickness": 2.0,
       "stereo_mirror": false,
       "stereo_gap": 0,
-      "vp9_crf": 20
+      "vp9_crf": 20,
+      "optimize_size": true
     }
   },
   "63": {
