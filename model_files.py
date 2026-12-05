@@ -12,9 +12,10 @@ import os
 from pathlib import Path, PurePosixPath
 
 DETAILS = "bno84.model"
-# Comfy on Civitai only: the RAM disk its workers download a run's model files
-# to. A local ComfyUI never places files here; its loaders use models/ as usual.
-HOST_MODELS = "/mnt/resources/RamDisk"
+# Comfy on Civitai only: where its workers download a run's model files, in a
+# pool subfolder such as RamDisk/ or Default/. A local ComfyUI never places
+# files here; its loaders use models/ as usual.
+HOST_MODELS = "/mnt/resources"
 
 
 def filename(name):
@@ -27,7 +28,7 @@ def host_file(name, root=None):
 
     Comfy on Civitai downloads the file a node's ``models`` link names and
     replaces the node's value with its path, e.g.
-    ``/mnt/resources/RamDisk/urn:air:other:checkpoint:huggingface:…``.
+    ``/mnt/resources/Default/urn:air:other:checkpoint:huggingface:…``.
     Only existing files named by an AIR (``urn:air:``) inside the host's
     staging folder count, so a prompt cannot point a loader at any other file
     on disk. '..' is normalised away first, so it cannot lead out of root.

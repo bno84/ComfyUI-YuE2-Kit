@@ -57,10 +57,10 @@ class HostFileTests(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         base = Path(self.folder.name)
-        self.root = base / "RamDisk"
-        self.root.mkdir()
+        self.root = base / "resources"
+        (self.root / "Default").mkdir(parents=True)
         name = "urn:air:other:checkpoint:huggingface:Comfy-Org%2FYuE2@main%2Fcheckpoints%2Fyue2_3b_bf16.safetensors"
-        self.air = self.root / name
+        self.air = self.root / "Default" / name
         self.air.write_bytes(b"")
         self.plain = self.root / CKPT
         self.plain.write_bytes(b"")
@@ -79,17 +79,24 @@ class HostFileTests(unittest.TestCase):
     def test_an_existing_air_file_in_the_staging_folder_is_used_as_given(self):
         self.assertEqual(self.resolve(str(self.air)), str(self.air))
 
+    def test_any_staging_pool_is_accepted(self):
+        # Civitai moved staged files from RamDisk/ to Default/ in December 2026.
+        ram = self.root / "RamDisk" / self.air.name
+        ram.parent.mkdir()
+        ram.write_bytes(b"")
+        self.assertEqual(self.resolve(str(ram)), str(ram))
+
     def test_host_files_are_off_unless_asked_for(self):
         # The resolve route uses the default, so it cannot be used to probe for files.
         self.assertIsNone(model_files.resolve(str(self.air), []))
 
     def test_air_files_outside_the_staging_folder_are_refused(self):
         self.assertIsNone(self.resolve(str(self.outside)))
-        self.assertIsNone(self.resolve(str(self.root / ".." / self.outside.name)))
+        self.assertIsNone(self.resolve(str(self.root / "Default" / ".." / ".." / self.outside.name)))
 
     def test_a_host_may_link_its_staged_files_elsewhere(self):
         # Only the host can place a link in its staging folder, e.g. into a download cache.
-        link = self.root / ("urn:air:link" + self.air.name.removeprefix("urn:air"))
+        link = self.air.parent / ("urn:air:link" + self.air.name.removeprefix("urn:air"))
         link.symlink_to(self.outside)
         self.assertEqual(self.resolve(str(link)), str(link))
 
