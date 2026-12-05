@@ -75,7 +75,7 @@
       "properties": {
         "Node name for S&R": "bno84.LyricsStyle",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2"
+        "ver": "0.9.3"
       },
       "widgets_values": [
         false,
@@ -600,7 +600,7 @@
       "properties": {
         "Node name for S&R": "bno84.SaveYuE2Bundle",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2"
+        "ver": "0.9.3"
       },
       "widgets_values": [
         "audio/yue2/song",
@@ -675,7 +675,7 @@
       "properties": {
         "Node name for S&R": "bno84.ModelStatus",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2"
+        "ver": "0.9.3"
       },
       "widgets_values": [],
       "widgets_values_named": {},
@@ -919,7 +919,7 @@
       "properties": {
         "Node name for S&R": "bno84.SongHistory",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2"
+        "ver": "0.9.3"
       },
       "widgets_values": [],
       "widgets_values_named": {},
@@ -1024,7 +1024,7 @@
       "properties": {
         "Node name for S&R": "bno84.YuE2AdvancedScore",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2"
+        "ver": "0.9.3"
       },
       "widgets_values": [
         "generated",
@@ -1173,7 +1173,7 @@
       "properties": {
         "Node name for S&R": "bno84.OptionalModelLora",
         "cnr_id": "comfyui-yue2-kit",
-        "ver": "0.9.2",
+        "ver": "0.9.3",
         "models": [
           {
             "name": "nar_lora_joint_v9_comfyui.safetensors",
@@ -1813,7 +1813,7 @@
             "properties": {
               "Node name for S&R": "bno84.CheckpointFile",
               "cnr_id": "comfyui-yue2-kit",
-              "ver": "0.9.2",
+              "ver": "0.9.3",
               "models": [
                 {
                   "name": "yue2_3b_bf16.safetensors",
@@ -1927,7 +1927,7 @@
             "properties": {
               "Node name for S&R": "bno84.OptionalAudioEncoderFile",
               "cnr_id": "comfyui-yue2-kit",
-              "ver": "0.9.2",
+              "ver": "0.9.3",
               "bno84.model": {
                 "label": "SheetSage2",
                 "use": "Optional transcription model, used when audio is dropped on Score. Ordinary runs use the stored ABC.",
@@ -1980,7 +1980,7 @@
             "properties": {
               "Node name for S&R": "bno84.OptionalLoraFile",
               "cnr_id": "comfyui-yue2-kit",
-              "ver": "0.9.2",
+              "ver": "0.9.3",
               "models": [
                 {
                   "name": "ar_lora_inst_v3abc_comfyui.safetensors",
